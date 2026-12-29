@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forma • Estúdio de impressão 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <path fill="#6339ec" d="M18 1 35 10 18 19 1 10Z M1 14 18 23 35 14V20L18 29 1 20Z M1 24 18 33 35 24V28L18 36 1 28Z"/>
+  </svg>Forma</strong>
+  <nav aria-label="Principal">
+    <button id="production" aria-pressed="true">Produção</button>
+    <button id="history" aria-pressed="false">Histórico</button>
+    <button id="calculator">Calculadora</button>
+  </nav>
+  <span class="avatar" aria-label="Maria">M</span>
+</div></header>
+<main class="wrap">
+  <div class="line top"><h1>Painel de produção</h1><button class="primary" id="new">＋ Nova impressão</button></div>
+  <div id="notice" role="status"></div>
+  <div id="overview"></div>
+  <section class="panel">
+    <div class="line toolbar">
+      <h2 id="listTitle">Fila de impressão</h2>
+      <input id="search" type="search" aria-label="Buscar peça" placeholder="Buscar peça…">
+    </div>
+    <div id="rows" aria-live="polite">Carregando…</div>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="formTitle">
+  <form>
+    <div class="line"><h2 id="formTitle"></h2><button type="button" class="close" aria-label="Fechar">×</button></div>
+    <fieldset id="identity">
+      <label>Nome da peça<input name="name" required minlength="2" maxlength="60" placeholder="Ex. Vaso Luna"></label>
+      <div class="pair">
+        <label>Filamento<select name="filament"><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option></select></label>
+        <label>Ilustração<select name="model"><option value="0">Vaso</option><option value="1">Cachepô</option><option value="2">Engrenagem</option><option value="3">Porta-lápis</option></select></label>
+      </div>
+    </fieldset>
+    <div class="pair">
+      <label>Peso (g)<input required type="number" name="grams" min="1" max="20000" value="100"></label>
+      <label>Duração (min)<input required type="number" name="minutes" min="1" max="60000" value="120"></label>
+      <label>R$ por kg<input required type="number" name="kg_cents" step=".01" min=".01" max="10000" value="110"></label>
+      <label>R$ por hora de máquina<input required type="number" name="hour_cents" step=".01" min="0" max="1000" value="4.50"></label>
+      <label>Acréscimo (%)<input required type="number" name="markup" min="0" max="500" value="60"></label>
+    </div>
+    <output id="quote"></output>
+    <p role="alert"></p>
+    <button class="primary" id="save"></button>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="question">
+  <h2 id="question"></h2><p id="description"></p>
+  <div class="line"><button class="close">Voltar</button><button class="primary" id="accept">Confirmar</button></div>
+</dialog>
+</body>
+</html>
